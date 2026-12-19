@@ -1334,7 +1334,7 @@ def do_collect(owner, out_dir, only=None, max_requests=None):
     repos, unchecked = collect(owner, token, only)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "status.json")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(
             {
                 "schema": SCHEMA,
@@ -1365,7 +1365,7 @@ def do_collect(owner, out_dir, only=None, max_requests=None):
 
 def do_render(status_path, out_dir):
     """Turn what was written down into a page. No network."""
-    with open(status_path) as f:
+    with open(status_path, encoding="utf-8") as f:
         data = json.load(f)
     if data.get("schema") != SCHEMA:
         sys.exit(
@@ -1374,7 +1374,7 @@ def do_render(status_path, out_dir):
     now = dt.datetime.fromisoformat(data["generated"])
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "index.html")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         owner = data.get("owner", "charlieh0tel")
         f.write(render(data["repos"], owner, now, data["unchecked"]))
     print(f"{len(data['repos'])} repositories rendered to {path}", file=sys.stderr)
